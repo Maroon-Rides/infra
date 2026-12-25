@@ -13,7 +13,7 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 0, "y": 1, "w": 6, "h": 4 },
       "fieldConfig": { "defaults": { "unit": "reqps", "decimals": 1 } },
-      "targets": [{ "refId": "A", "expr": "sum(rate(gateway_http_requests_total[$__rate_interval]))" }]
+      "targets": [{ "refId": "A", "expr": "sum(rate(http_server_request_duration_seconds_count{http_route!=\"/healthz\"}[$__rate_interval]))" }]
     },
     {
       "type": "stat", "title": "5xx ratio",
@@ -29,7 +29,7 @@
           ] }
         }
       },
-      "targets": [{ "refId": "A", "expr": "sum(rate(gateway_http_requests_total{status=~\"5..\"}[$__rate_interval])) / sum(rate(gateway_http_requests_total[$__rate_interval])) or vector(0)" }]
+      "targets": [{ "refId": "A", "expr": "sum(rate(http_server_request_duration_seconds_count{http_route!=\"/healthz\",http_response_status_code=~\"5..\"}[$__rate_interval])) / sum(rate(http_server_request_duration_seconds_count{http_route!=\"/healthz\"}[$__rate_interval])) or vector(0)" }]
     },
     {
       "type": "stat", "title": "Websocket clients",
@@ -48,21 +48,21 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 0, "y": 5, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "reqps" } },
-      "targets": [{ "refId": "A", "expr": "sum by (route) (rate(gateway_http_requests_total[$__rate_interval]))", "legendFormat": "{{route}}" }]
+      "targets": [{ "refId": "A", "expr": "sum by (http_route) (rate(http_server_request_duration_seconds_count{http_route!=\"/healthz\"}[$__rate_interval]))", "legendFormat": "{{http_route}}" }]
     },
     {
       "type": "timeseries", "title": "Requests by status",
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 12, "y": 5, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "reqps" } },
-      "targets": [{ "refId": "A", "expr": "sum by (status) (rate(gateway_http_requests_total[$__rate_interval]))", "legendFormat": "{{status}}" }]
+      "targets": [{ "refId": "A", "expr": "sum by (http_response_status_code) (rate(http_server_request_duration_seconds_count{http_route!=\"/healthz\"}[$__rate_interval]))", "legendFormat": "{{http_response_status_code}}" }]
     },
     {
       "type": "timeseries", "title": "p95 latency by route",
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 0, "y": 13, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "s" } },
-      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, route) (rate(gateway_http_request_duration_seconds_bucket[$__rate_interval])))", "legendFormat": "{{route}}" }]
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, http_route) (rate(http_server_request_duration_seconds_bucket{http_route!=\"/healthz\"}[$__rate_interval])))", "legendFormat": "{{http_route}}" }]
     },
     {
       "type": "timeseries", "title": "Websocket messages",
@@ -98,21 +98,21 @@
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 0, "y": 30, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "ops" } },
-      "targets": [{ "refId": "A", "expr": "sum by (job, result) (rate(requester_job_runs_total[$__rate_interval]))", "legendFormat": "{{job}} {{result}}" }]
+      "targets": [{ "refId": "A", "expr": "sum by (handler, result) (rate(gusset_job_duration_seconds_count[$__rate_interval]))", "legendFormat": "{{handler}} {{result}}" }]
     },
     {
       "type": "timeseries", "title": "Job runs out of retries",
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 12, "y": 30, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "none", "custom": { "drawStyle": "bars" } } },
-      "targets": [{ "refId": "A", "expr": "sum by (job) (increase(requester_job_retries_exhausted_total[$__rate_interval]))", "legendFormat": "{{job}}" }]
+      "targets": [{ "refId": "A", "expr": "sum by (handler) (increase(gusset_job_duration_seconds_count{result=\"gave_up\"}[$__rate_interval]))", "legendFormat": "{{handler}}" }]
     },
     {
       "type": "timeseries", "title": "p95 job attempt duration",
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "gridPos": { "x": 0, "y": 38, "w": 12, "h": 8 },
       "fieldConfig": { "defaults": { "unit": "s" } },
-      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, job) (rate(requester_job_duration_seconds_bucket[$__rate_interval])))", "legendFormat": "{{job}}" }]
+      "targets": [{ "refId": "A", "expr": "histogram_quantile(0.95, sum by (le, handler) (rate(gusset_job_duration_seconds_bucket[$__rate_interval])))", "legendFormat": "{{handler}}" }]
     },
     {
       "type": "timeseries", "title": "Upstream requests by status",
