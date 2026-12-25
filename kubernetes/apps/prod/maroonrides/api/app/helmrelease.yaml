@@ -105,7 +105,7 @@ spec:
           main:
             image:
               repository: ghcr.io/cloudnative-pg/postgresql
-              tag: "18.7-standard-trixie"
+              tag: "19.0-standard-trixie"
             command:
               - sh
               - -c
