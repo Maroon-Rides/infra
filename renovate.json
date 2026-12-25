@@ -7,6 +7,12 @@
       "automerge": true
     },
     {
+      "description": "A merge deploys the API, so a person decides when",
+      "matchPackageNames": ["ghcr.io/maroon-rides/api-gateway", "ghcr.io/maroon-rides/api-requester"],
+      "groupName": "maroonrides api",
+      "automerge": false
+    },
+    {
       "matchUpdateTypes": ["major", "minor", "patch"],
       "semanticCommitType": "chore"
     },
