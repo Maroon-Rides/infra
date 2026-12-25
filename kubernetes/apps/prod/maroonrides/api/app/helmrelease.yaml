@@ -30,7 +30,7 @@ spec:
           main:
             image:
               repository: ghcr.io/maroon-rides/api-gateway
-              tag: "1.9.4"
+              tag: "1.10.0"
             env:
               PORT: "3000"
               DATABASE_URL: &databaseUrl
@@ -40,6 +40,8 @@ spec:
                     key: uri
               # Leaves room under max_connections for a surge pod during rollouts.
               DATABASE_MAX_CONNS: "15"
+              # Envoy stops sending requests to a pod only some time after its shutdown starts.
+              STOP_DELAY: 5s
             securityContext: &securityContext
               runAsNonRoot: true
               readOnlyRootFilesystem: true
@@ -72,7 +74,7 @@ spec:
           main:
             image:
               repository: ghcr.io/maroon-rides/api-requester
-              tag: "1.9.4"
+              tag: "1.10.0"
             env:
               DATABASE_URL: *databaseUrl
             securityContext: *securityContext

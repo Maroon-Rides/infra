@@ -84,9 +84,9 @@ spec:
 
               - alert: GatewayHighErrorRate
                 expr: |
-                  sum(rate(gateway_http_requests_total{status=~"5.."}[5m]))
-                    / sum(rate(gateway_http_requests_total[5m])) > 0.05
-                  and sum(rate(gateway_http_requests_total[5m])) > 0.1
+                  sum(rate(http_server_request_duration_seconds_count{http_route!="/healthz",http_response_status_code=~"5.."}[5m]))
+                    / sum(rate(http_server_request_duration_seconds_count{http_route!="/healthz"}[5m])) > 0.05
+                  and sum(rate(http_server_request_duration_seconds_count{http_route!="/healthz"}[5m])) > 0.1
                 for: 5m
                 annotations:
                   summary: 'Gateway is failing {{ $value | humanizePercentage }} of requests'
@@ -101,10 +101,10 @@ spec:
                   summary: '{{ $labels.upstream }} is failing {{ $value | humanizePercentage }} of requests'
 
               - alert: RequesterJobRetriesExhausted
-                expr: sum by (job) (increase(requester_job_retries_exhausted_total[30m])) >= 5
+                expr: sum by (handler) (increase(gusset_job_duration_seconds_count{result="gave_up"}[30m])) >= 5
                 for: 10m
                 annotations:
-                  summary: 'Job {{ $labels.job }} ran out of retries {{ $value | humanize }} times in 30 minutes'
+                  summary: 'Job {{ $labels.handler }} ran out of retries {{ $value | humanize }} times in 30 minutes'
 
               # A fresh install has nothing local that could be corrupt, so a sustained run of failures is a gateway or app bug.
               - alert: SyncFailingFromEmptyDatabase
