@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-monitoring-prometheus
     namespace: flux-system
   path: ./kubernetes/apps/base/monitoring/prometheus/app
   targetNamespace: monitoring
