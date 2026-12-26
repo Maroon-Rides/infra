@@ -15,14 +15,6 @@ spec:
       namespace: operators
     - name: miroir-config
       namespace: storage
-    - name: volsync
-      namespace: storage
-    - name: onepassword
-      namespace: secrets
-    - name: envoy-gateway
-      namespace: networking
-    - name: tailscale-operator
-      namespace: networking
   components:
     - ../../../../../components/postgres
     - ../../../../../components/volsync
