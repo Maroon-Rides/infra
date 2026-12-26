@@ -26,9 +26,6 @@ spec:
   timeout: 5m
   prune: true
   wait: false
-  dependsOn:
-    - name: envoy-gateway
-    - name: cert-manager-issuers
   sourceRef:
     kind: ExternalArtifact
     name: base-networking-envoy-gateway
