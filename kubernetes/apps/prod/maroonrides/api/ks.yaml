@@ -7,8 +7,8 @@ spec:
   path: ./kubernetes/apps/prod/maroonrides/api/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: maroonrides-api
     namespace: flux-system
   dependsOn:
     - name: cloudnative-pg

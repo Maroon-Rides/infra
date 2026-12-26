@@ -10,8 +10,8 @@ spec:
   prune: true
   wait: true
   sourceRef:
-    kind: GitRepository
-    name: flux-system
+    kind: ExternalArtifact
+    name: base-monitoring-grafana
     namespace: flux-system
   path: ./kubernetes/apps/base/monitoring/grafana/app
   targetNamespace: monitoring
